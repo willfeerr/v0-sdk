@@ -5,6 +5,7 @@ export interface ClientConfig {
 
 export function createFetcher(config: ClientConfig = {}) {
   const baseUrl = config.baseUrl || 'https://api.v0.dev/v1'
+  const isCustomUrl = !!config.baseUrl
   let sessionToken: string | null = null
 
   return async function fetcher(
@@ -19,7 +20,8 @@ export function createFetcher(config: ClientConfig = {}) {
   ): Promise<any> {
     const apiKey = config.apiKey || process.env.V0_API_KEY
 
-    if (!apiKey) {
+    // API key is only required for the official v0 API, not for custom/self-hosted backends
+    if (!apiKey && !isCustomUrl) {
       throw new Error(
         'API key is required. Provide it via config.apiKey or V0_API_KEY environment variable',
       )
@@ -33,9 +35,13 @@ export function createFetcher(config: ClientConfig = {}) {
 
     const hasBody = method !== 'GET' && params.body
     const headers: Record<string, string> = {
-      Authorization: `Bearer ${apiKey}`,
       'User-Agent': 'v0-sdk/0.1.0',
       ...params.headers,
+    }
+
+    // Only add Authorization header if apiKey is available
+    if (apiKey) {
+      headers['Authorization'] = `Bearer ${apiKey}`
     }
 
     // Include session token in headers if available
@@ -131,6 +137,7 @@ export async function* parseStreamingResponse(
 
 export function createStreamingFetcher(config: ClientConfig = {}) {
   const baseUrl = config.baseUrl || 'https://api.v0.dev/v1'
+  const isCustomUrl = !!config.baseUrl
   let sessionToken: string | null = null
 
   return async function streamingFetcher(
@@ -145,7 +152,8 @@ export function createStreamingFetcher(config: ClientConfig = {}) {
   ): Promise<ReadableStream<Uint8Array>> {
     const apiKey = config.apiKey || process.env.V0_API_KEY
 
-    if (!apiKey) {
+    // API key is only required for the official v0 API, not for custom/self-hosted backends
+    if (!apiKey && !isCustomUrl) {
       throw new Error(
         'API key is required. Provide it via config.apiKey or V0_API_KEY environment variable',
       )
@@ -159,11 +167,15 @@ export function createStreamingFetcher(config: ClientConfig = {}) {
 
     const hasBody = method !== 'GET' && params.body
     const headers: Record<string, string> = {
-      Authorization: `Bearer ${apiKey}`,
       'User-Agent': 'v0-sdk/0.1.0',
       Accept: 'text/event-stream',
       'Cache-Control': 'no-cache',
       ...params.headers,
+    }
+
+    // Only add Authorization header if apiKey is available
+    if (apiKey) {
+      headers['Authorization'] = `Bearer ${apiKey}`
     }
 
     // Include session token in headers if available

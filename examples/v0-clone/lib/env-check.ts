@@ -6,12 +6,15 @@ export interface MissingEnvVar {
 }
 
 export function checkRequiredEnvVars(): MissingEnvVar[] {
+  // If V0_API_URL is set, we're using a self-hosted backend (no V0_API_KEY needed)
+  const usingSelfHostedBackend = !!process.env.V0_API_URL
+
   const requiredVars: MissingEnvVar[] = [
     {
       name: 'V0_API_KEY',
-      description: 'Your v0 API key for generating apps',
+      description: 'Your v0 API key for generating apps (not needed if using V0_API_URL)',
       example: 'v0_sk_...',
-      required: true,
+      required: !usingSelfHostedBackend, // Only required if NOT using self-hosted
     },
     {
       name: 'AUTH_SECRET',
@@ -28,6 +31,7 @@ export function checkRequiredEnvVars(): MissingEnvVar[] {
   ]
 
   const missing = requiredVars.filter((envVar) => {
+    if (!envVar.required) return false
     const value = process.env[envVar.name]
     return !value || value.trim() === ''
   })
@@ -39,8 +43,11 @@ export function hasAllRequiredEnvVars(): boolean {
   return checkRequiredEnvVars().length === 0
 }
 
+// V0_API_KEY is optional when using V0_API_URL (self-hosted backend)
+const hasV0Auth = !!(process.env.V0_API_KEY || process.env.V0_API_URL)
+
 export const hasEnvVars = !!(
-  process.env.V0_API_KEY &&
+  hasV0Auth &&
   process.env.AUTH_SECRET &&
   process.env.POSTGRES_URL
 )
