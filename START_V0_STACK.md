@@ -15,6 +15,7 @@
 ## Quick Start (2 Terminal Windows)
 
 ### Terminal 1: Start the v0 AI Backend
+
 ```bash
 cd examples/v0-ai-backend
 pnpm install  # Only needed first time
@@ -22,6 +23,7 @@ pnpm dev      # Runs on http://localhost:3001
 ```
 
 ### Terminal 2: Start v0-Clone
+
 ```bash
 cd examples/v0-clone
 pnpm install  # Only needed first time
@@ -42,6 +44,7 @@ pnpm dev      # Runs on http://localhost:3000
 ## Environment Variables
 
 ### v0-ai-backend (.env.local)
+
 ```
 GOOGLE_GENERATIVE_AI_API_KEY=your_key
 AI_MODEL=gemini-2.0-flash
@@ -50,6 +53,7 @@ NODE_ENV=development
 ```
 
 ### v0-clone (.env.local)
+
 ```
 V0_API_URL=http://localhost:3001/api
 AUTH_SECRET=your_secret
@@ -59,6 +63,7 @@ POSTGRES_URL=your_postgres_url
 ## Alternative AI Providers
 
 ### OpenAI
+
 ```bash
 export OPENAI_API_KEY="sk-..."
 # Update v0-ai-backend/.env.local:
@@ -66,6 +71,7 @@ export OPENAI_API_KEY="sk-..."
 ```
 
 ### Anthropic Claude
+
 ```bash
 export ANTHROPIC_API_KEY="sk-ant-..."
 # Update v0-ai-backend/.env.local:
@@ -75,14 +81,17 @@ export ANTHROPIC_API_KEY="sk-ant-..."
 ## 🛠️ Troubleshooting
 
 **Backend not starting?**
+
 - Make sure port 3001 is not in use: `lsof -i :3001`
 - Check env variables are set: `echo $GOOGLE_GENERATIVE_AI_API_KEY`
 
 **Frontend can't connect to backend?**
+
 - Verify backend is running: `curl http://localhost:3001/api`
 - Check V0_API_URL in v0-clone/.env.local is set to `http://localhost:3001/api`
 
 **Gemini API errors?**
+
 - Verify API key is valid at https://aistudio.google.com/apikey
 - Check you have API access enabled in Google Cloud Console
 

@@ -15,6 +15,7 @@ You now have a **complete, free, self-hosted alternative to the official v0 API*
 A reusable, production-ready TypeScript package that implements the v0 API specification using Vercel's AI SDK.
 
 **Key Features:**
+
 - ✅ Complete v0 API compatibility (chat, messages, versioning, code extraction)
 - ✅ Streaming responses for real-time updates
 - ✅ Pluggable chat persistence (memory, database, etc.)
@@ -24,6 +25,7 @@ A reusable, production-ready TypeScript package that implements the v0 API speci
 - ✅ Full TypeScript types
 
 **Files:**
+
 ```
 src/
 ├── types.ts              # Complete type definitions
@@ -43,6 +45,7 @@ src/
 A complete Next.js application that runs the v0 API on your local machine using Gemini (or any AI provider).
 
 **Routes Implemented:**
+
 - `POST /api/chat` - Create chat or send message (streaming)
 - `GET /api/chats` - List all chats
 - `GET /api/chats/[chatId]` - Get specific chat
@@ -52,6 +55,7 @@ A complete Next.js application that runs the v0 API on your local machine using 
 - `GET /` - Status page with configuration instructions
 
 **Setup:**
+
 ```bash
 cd examples/v0-ai-backend
 export GOOGLE_GENERATIVE_AI_API_KEY="your-key"
@@ -64,28 +68,33 @@ pnpm install && pnpm dev
 All three existing examples now support self-hosted mode:
 
 **v0-clone** (`/examples/v0-clone/`)
+
 - ✅ Supports `V0_API_URL` environment variable
 - ✅ Works without `V0_API_KEY` when using self-hosted backend
 - ✅ Updated `env-check.ts` to make API key optional
 - ✅ Full v0 clone with auth, database, chat history
 
 **simple-v0** (`/examples/simple-v0/`)
+
 - ✅ Can use self-hosted backend
 - ✅ Documentation updated with setup instructions
 
 **classic-v0** (`/examples/classic-v0/`)
+
 - ✅ Can use self-hosted backend
 - ✅ Documentation updated with setup instructions
 
 ### 4. Documentation
 
 **Startup Guide:** `/START_V0_STACK.md`
+
 - Step-by-step instructions to run both backend and frontend
 - Environment variable setup
 - Troubleshooting guide
 - Support for multiple AI providers
 
 **Implementation Guide:** `/packages/v0-ai-api/IMPLEMENTATION.md`
+
 - Architecture overview
 - How to extend the API
 - Custom chat store example
@@ -93,6 +102,7 @@ All three existing examples now support self-hosted mode:
 - Migration from official v0 API
 
 **Main README:** `/README.md`
+
 - Updated with self-hosted section
 - New quick start guide
 - Links to all resources
@@ -100,11 +110,13 @@ All three existing examples now support self-hosted mode:
 ## 🚀 How to Use Right Now
 
 ### Step 1: Get Free Gemini API Key
+
 1. Visit https://aistudio.google.com/apikey
 2. Click "Get API Key"
 3. Create new API key (takes 1 minute, completely free)
 
 ### Step 2: Start the Backend
+
 ```bash
 cd examples/v0-ai-backend
 export GOOGLE_GENERATIVE_AI_API_KEY="paste-your-key-here"
@@ -113,12 +125,14 @@ pnpm install && pnpm dev
 ```
 
 ### Step 3: Start the Frontend (in another terminal)
+
 ```bash
 cd examples/v0-clone
 pnpm dev
 ```
 
 ### Step 4: Open in Browser
+
 Open http://localhost:3000 and start generating code with Gemini!
 
 ## ⚙️ Architecture
@@ -176,20 +190,21 @@ POSTGRES_URL=your_postgres_url
 
 ## 📊 Comparison
 
-| Feature | Official v0 | Self-Hosted |
-|---------|-------------|-------------|
-| Cost | $$ (paid API) | FREE (with your API key) |
-| Gemini Support | ❌ No | ✅ Yes (free tier) |
-| Data Privacy | Cloud | Local |
-| Setup Time | Minutes | 5 minutes |
-| Customization | Limited | Full control |
-| v0-clone Support | ✅ | ✅ |
-| simple-v0 Support | ✅ | ✅ |
-| classic-v0 Support | ✅ | ✅ |
+| Feature            | Official v0   | Self-Hosted              |
+| ------------------ | ------------- | ------------------------ |
+| Cost               | $$ (paid API) | FREE (with your API key) |
+| Gemini Support     | ❌ No         | ✅ Yes (free tier)       |
+| Data Privacy       | Cloud         | Local                    |
+| Setup Time         | Minutes       | 5 minutes                |
+| Customization      | Limited       | Full control             |
+| v0-clone Support   | ✅            | ✅                       |
+| simple-v0 Support  | ✅            | ✅                       |
+| classic-v0 Support | ✅            | ✅                       |
 
 ## 🎁 Bonus: Alternative AI Providers
 
 ### OpenAI (GPT-4)
+
 ```bash
 export OPENAI_API_KEY="sk-..."
 # Update v0-ai-backend/.env.local:
@@ -197,6 +212,7 @@ export OPENAI_API_KEY="sk-..."
 ```
 
 ### Anthropic (Claude)
+
 ```bash
 export ANTHROPIC_API_KEY="sk-ant-..."
 # Update v0-ai-backend/.env.local:
@@ -204,6 +220,7 @@ export ANTHROPIC_API_KEY="sk-ant-..."
 ```
 
 ### Google Gemini (Recommended - Free!)
+
 ```bash
 export GOOGLE_GENERATIVE_AI_API_KEY="..."
 # Update v0-ai-backend/.env.local:
@@ -255,6 +272,7 @@ v0-sdk (root)
 ## 🐛 Troubleshooting
 
 **Backend won't start?**
+
 ```bash
 # Check port 3001 is free
 lsof -i :3001
@@ -263,6 +281,7 @@ kill -9 <PID>
 ```
 
 **API key errors?**
+
 ```bash
 # Verify env var is set
 echo $GOOGLE_GENERATIVE_AI_API_KEY
@@ -270,6 +289,7 @@ echo $GOOGLE_GENERATIVE_AI_API_KEY
 ```
 
 **Frontend can't connect?**
+
 ```bash
 # Test backend is running
 curl http://localhost:3001/api/health
@@ -296,6 +316,7 @@ curl http://localhost:3001/api/health
 ## 🎉 Summary
 
 You now have:
+
 - ✅ A complete v0 API replacement
 - ✅ Support for any v0 client (classic-v0, simple-v0, v0-clone)
 - ✅ Support for any AI provider (Gemini, OpenAI, Claude)

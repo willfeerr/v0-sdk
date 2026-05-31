@@ -34,6 +34,7 @@ const api = new V0AIApi({
 ```
 
 **Methods:**
+
 - `createChat(messages)` - Create a new chat
 - `sendMessage(chatId, message)` - Send message to chat
 - `streamChat(chatId, message)` - Stream response
@@ -113,7 +114,7 @@ const api = new V0AIApi({
     You are an expert UI developer.
     Generate only React components using Tailwind CSS.
     ...your custom instructions...
-  `
+  `,
 })
 ```
 
@@ -168,6 +169,7 @@ for await (const chunk of stream) {
 The API uses Vercel's AI SDK to support multiple providers:
 
 **Supported Models:**
+
 - `google/gemini-2.0-flash` (free tier available)
 - `google/gemini-1.5-pro`
 - `openai/gpt-4o`
@@ -176,6 +178,7 @@ The API uses Vercel's AI SDK to support multiple providers:
 - `anthropic/claude-opus-4.6`
 
 **Environment Variables:**
+
 ```bash
 # For Gemini (free)
 GOOGLE_GENERATIVE_AI_API_KEY=your_key
@@ -217,7 +220,7 @@ The API throws descriptive errors:
 ```typescript
 try {
   const chat = await api.createChat([
-    { role: 'user', content: 'Create a button' }
+    { role: 'user', content: 'Create a button' },
   ])
 } catch (error) {
   if (error.code === 'RATE_LIMIT') {
@@ -244,7 +247,7 @@ describe('V0AIApi', () => {
     })
 
     const chat = await api.createChat([
-      { role: 'user', content: 'Create a button' }
+      { role: 'user', content: 'Create a button' },
     ])
 
     expect(chat.id).toBeDefined()
@@ -257,7 +260,7 @@ describe('V0AIApi', () => {
 
 To customize how code is extracted from responses:
 
-```typescript
+````typescript
 import { parseCodeBlocks } from '@v0-sdk/ai-api/lib'
 
 const response = 'Some text\n```tsx\nconst App = () => <div/>\n```'
@@ -265,19 +268,21 @@ const blocks = parseCodeBlocks(response)
 
 console.log(blocks)
 // [{ language: 'tsx', code: 'const App = () => <div/>' }]
-```
+````
 
 ## Migration from Official v0 API
 
 If you're switching from the official v0 API:
 
 **Before:**
+
 ```typescript
 import { v0 } from 'v0-sdk'
 const chat = await v0.chats.create({ message: 'Create a button' })
 ```
 
 **After (self-hosted):**
+
 ```typescript
 import { v0 } from 'v0-sdk'
 
@@ -293,14 +298,17 @@ The v0-sdk automatically uses your custom API endpoint when `V0_API_URL` is set.
 ## Troubleshooting
 
 **Issue: Model not available**
+
 - Solution: Check provider is enabled in AI Gateway
 - Use curl to test: `curl https://ai-gateway.vercel.sh/v1/models`
 
 **Issue: Rate limiting**
+
 - Solution: Add exponential backoff retry logic
 - Consider using Upstash Redis for caching
 
 **Issue: Out of memory**
+
 - Solution: Use database store instead of memory store
 - Clear old chats periodically
 

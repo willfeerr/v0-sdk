@@ -47,6 +47,7 @@ pnpm dev
 See [START_V0_STACK.md](./START_V0_STACK.md) for detailed setup instructions.
 
 **Features:**
+
 - ✅ Use Gemini, OpenAI, or Claude (choose your provider)
 - ✅ Full v0 clone with chat history and database
 - ✅ Completely free (with your own API key)

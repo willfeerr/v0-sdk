@@ -9,6 +9,7 @@
 ## 2️⃣ Open TWO Terminals
 
 ### Terminal 1: Start Backend
+
 ```bash
 cd examples/v0-ai-backend
 export GOOGLE_GENERATIVE_AI_API_KEY="paste-key-here"
@@ -18,6 +19,7 @@ pnpm dev
 ```
 
 ### Terminal 2: Start Frontend
+
 ```bash
 cd examples/v0-clone
 export AUTH_SECRET=$(openssl rand -base64 32)  # Use same as above
@@ -26,6 +28,7 @@ pnpm dev
 ```
 
 ## 3️⃣ Open Browser
+
 - Go to http://localhost:3000
 - Sign up or login
 - Start generating code with Gemini! 🎉
@@ -39,6 +42,7 @@ No paying, no API bills, just free Gemini + your own v0 clone running locally.
 ## ⚡ Common Issues
 
 **Backend won't start?**
+
 ```bash
 # Check port 3001 is free
 lsof -i :3001
@@ -46,6 +50,7 @@ lsof -i :3001
 ```
 
 **API key error?**
+
 ```bash
 # Verify key is set
 echo $GOOGLE_GENERATIVE_AI_API_KEY
@@ -53,6 +58,7 @@ echo $GOOGLE_GENERATIVE_AI_API_KEY
 ```
 
 **Frontend can't connect?**
+
 ```bash
 # Test backend is running
 curl http://localhost:3001/api
@@ -64,6 +70,7 @@ curl http://localhost:3001/api
 ## 📚 Full Guides
 
 See these files for more:
+
 - **[START_V0_STACK.md](./START_V0_STACK.md)** - Complete setup with all options
 - **[SOLUTION_SUMMARY.md](./SOLUTION_SUMMARY.md)** - Full overview of what was built
 - **[packages/v0-ai-api/README.md](./packages/v0-ai-api/README.md)** - API documentation
@@ -74,6 +81,7 @@ See these files for more:
 ## 🔄 Using Other AI Providers
 
 ### OpenAI (GPT-4)
+
 ```bash
 # Terminal 1 - v0-ai-backend
 export OPENAI_API_KEY="sk-..."
@@ -82,6 +90,7 @@ pnpm dev
 ```
 
 ### Anthropic (Claude)
+
 ```bash
 # Terminal 1 - v0-ai-backend
 export ANTHROPIC_API_KEY="sk-ant-..."
@@ -125,6 +134,7 @@ vercel deploy
 ## 💬 Questions?
 
 Check the docs or read through the implementation:
+
 - Backend routes: `examples/v0-ai-backend/app/api/`
 - Core API: `packages/v0-ai-api/src/lib/api.ts`
 - Types: `packages/v0-ai-api/src/types.ts`
