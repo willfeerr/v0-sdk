@@ -1,0 +1,72 @@
+{
+  "name": "@v0-sdk/ai-api",
+  "version": "0.1.0",
+  "description": "Self-hosted AI API compatible with v0-sdk using AI SDK",
+  "type": "module",
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js",
+      "require": "./dist/index.cjs"
+    },
+    "./next": {
+      "types": "./dist/next.d.ts",
+      "import": "./dist/next.js",
+      "require": "./dist/next.cjs"
+    }
+  },
+  "files": [
+    "dist"
+  ],
+  "scripts": {
+    "type-check": "tsc --noEmit",
+    "build": "bunchee",
+    "clean": "rm -rf dist *.tsbuildinfo",
+    "format": "prettier --write \"**/*.{ts,tsx,md}\"",
+    "lint": "echo 'No linting configured'",
+    "test": "vitest run",
+    "test:watch": "vitest"
+  },
+  "keywords": [
+    "v0",
+    "ai",
+    "sdk",
+    "gemini",
+    "openai",
+    "anthropic",
+    "self-hosted"
+  ],
+  "license": "Apache-2.0",
+  "dependencies": {
+    "ai": "^6.0.0",
+    "nanoid": "^5.1.5",
+    "zod": "^3.25.3"
+  },
+  "devDependencies": {
+    "@types/node": "^22.12.0",
+    "bunchee": "^6.5.2",
+    "next": "^16.0.0",
+    "prettier": "^3.3.3",
+    "tsx": "^4.19.2",
+    "typescript": "^6.0.3",
+    "vitest": "^3.2.4"
+  },
+  "peerDependencies": {
+    "next": ">=14.0.0"
+  },
+  "peerDependenciesMeta": {
+    "next": {
+      "optional": true
+    }
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "prettier": {
+    "semi": false,
+    "singleQuote": true,
+    "trailingComma": "all"
+  }
+}

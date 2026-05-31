@@ -41,10 +41,16 @@ AUTH_SECRET=your-auth-secret-here
 POSTGRES_URL=postgresql://user:password@localhost:5432/v0_clone
 # For Vercel Postgres, use the connection string from your dashboard
 
+# Option 1: Use official v0 API
 # Get your API key from https://v0.dev/chat/settings/keys
 V0_API_KEY=your_v0_api_key_here
 
-# Optional: Use a custom API URL
+# Option 2: Use self-hosted v0-ai-backend (FREE!)
+# V0_API_URL=http://localhost:3001/api
+# Start the v0-ai-backend server first (see ../v0-ai-backend/README.md)
+# No V0_API_KEY needed when using self-hosted backend!
+
+# Optional: Use a custom API URL for other purposes
 # V0_API_URL=http://localhost:3001/v1
 ```
 

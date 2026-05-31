@@ -45,9 +45,16 @@ A faithful recreation of the original v0.dev interface using the v0-sdk. This ex
 
 3. Set up environment variables:
 
+   **Option 1: Use official v0 API**
    ```bash
    export V0_API_KEY=your_api_key_here
    ```
+
+   **Option 2: Use self-hosted v0-ai-backend (FREE!)**
+   ```bash
+   export V0_API_URL=http://localhost:3001/api
+   ```
+   Start the v0-ai-backend server first (see [v0-ai-backend](../v0-ai-backend/README.md)).
 
 4. Run the development server:
 
@@ -56,6 +63,23 @@ A faithful recreation of the original v0.dev interface using the v0-sdk. This ex
    ```
 
 5. Open [http://localhost:3000](http://localhost:3000) in your browser
+
+## Using Self-Hosted Backend
+
+To use your own AI models (Gemini, OpenAI, Anthropic) instead of the official v0 API:
+
+```bash
+# Start v0-ai-backend first
+cd ../v0-ai-backend
+cp .env.example .env.local
+# Add GOOGLE_GENERATIVE_AI_API_KEY=your-key
+pnpm install && pnpm dev
+
+# Then start classic-v0 with the custom API URL
+cd ../classic-v0
+export V0_API_URL=http://localhost:3001/api
+pnpm dev
+```
 
 ## Usage
 

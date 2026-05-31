@@ -21,16 +21,24 @@ You can deploy your own version of Simple v0 to Vercel with one click:
 2. **Configure environment:**
    Create a `.env.local` file in the root directory:
 
+   **Option 1: Use official v0 API**
    ```env
    V0_API_KEY=your_api_key_here
+   ```
+   Get your v0 API key from [v0.dev/settings](https://v0.dev/settings)
 
-   # Optional: For rate limiting (if not provided, rate limiting is disabled)
+   **Option 2: Use self-hosted v0-ai-backend (FREE!)**
+   ```env
+   V0_API_URL=http://localhost:3001/api
+   ```
+   Start the v0-ai-backend server (see [v0-ai-backend](../v0-ai-backend/README.md)) with your own AI provider (Gemini, OpenAI, Anthropic).
+
+   **Optional: For rate limiting**
+   ```env
    KV_REST_API_URL=your_kv_rest_api_url
    KV_REST_API_TOKEN=your_kv_rest_api_token
    ```
-
-   - Get your v0 API key from [v0.dev/settings](https://v0.dev/settings)
-   - Optionally get your Upstash Redis credentials from [upstash.com](https://upstash.com) for rate limiting
+   Get your Upstash Redis credentials from [upstash.com](https://upstash.com).
 
 3. **Run development server:**
 
@@ -39,6 +47,31 @@ You can deploy your own version of Simple v0 to Vercel with one click:
    ```
 
    Open [http://localhost:3000](http://localhost:3000) to view the application.
+
+## Using Self-Hosted Backend (Free Alternative)
+
+If you want to use your own AI models instead of the official v0 API:
+
+1. **Start the v0-ai-backend:**
+   ```bash
+   cd ../v0-ai-backend
+   cp .env.example .env.local
+   # Add your Gemini/OpenAI/Anthropic API key
+   pnpm install
+   pnpm dev
+   ```
+
+2. **Configure simple-v0 to use it:**
+   ```env
+   V0_API_URL=http://localhost:3001/api
+   ```
+
+3. **Run simple-v0:**
+   ```bash
+   pnpm dev
+   ```
+
+This gives you the full v0 experience using free models like Gemini!
 
 ## Features
 
