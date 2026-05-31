@@ -56,18 +56,21 @@ Extract the file path and content for each code block.`
 /**
  * Parse code blocks from AI response and extract files
  */
-export function parseCodeBlocks(content: string): { name: string; content: string }[] {
+export function parseCodeBlocks(
+  content: string,
+): { name: string; content: string }[] {
   const files: { name: string; content: string }[] = []
-  
+
   // Match code blocks with file paths
   // Patterns: ```lang:filepath or ```filepath or just infer from content
-  const codeBlockRegex = /```(?:(?:typescript|javascript|tsx|jsx|ts|js|css|json|html|md)?:?([\w\-./]+\.\w+))?\n([\s\S]*?)```/g
-  
+  const codeBlockRegex =
+    /```(?:(?:typescript|javascript|tsx|jsx|ts|js|css|json|html|md)?:?([\w\-./]+\.\w+))?\n([\s\S]*?)```/g
+
   let match
   while ((match = codeBlockRegex.exec(content)) !== null) {
     const filepath = match[1]
     const code = match[2].trim()
-    
+
     if (filepath && code) {
       files.push({
         name: filepath.startsWith('/') ? filepath.slice(1) : filepath,
@@ -75,24 +78,41 @@ export function parseCodeBlocks(content: string): { name: string; content: strin
       })
     }
   }
-  
+
   // If no files found with paths, try to extract main component
   if (files.length === 0) {
-    const simpleCodeBlockRegex = /```(?:typescript|javascript|tsx|jsx|ts|js)?\n([\s\S]*?)```/g
+    const simpleCodeBlockRegex =
+      /```(?:typescript|javascript|tsx|jsx|ts|js)?\n([\s\S]*?)```/g
     let blockIndex = 0
-    
+
     while ((match = simpleCodeBlockRegex.exec(content)) !== null) {
       const code = match[1].trim()
       if (code) {
         // Try to infer filename from content
-        const componentMatch = code.match(/(?:export\s+(?:default\s+)?(?:function|const|class)\s+(\w+)|function\s+(\w+))/)
-        const componentName = componentMatch?.[1] || componentMatch?.[2] || `Component${blockIndex}`
-        
+        const componentMatch = code.match(
+          /(?:export\s+(?:default\s+)?(?:function|const|class)\s+(\w+)|function\s+(\w+))/,
+        )
+        const componentName =
+          componentMatch?.[1] || componentMatch?.[2] || `Component${blockIndex}`
+
         // Determine file extension
-        const isTypeScript = code.includes(': ') || code.includes('<') || code.includes('interface ') || code.includes('type ')
-        const hasJSX = code.includes('return (') || code.includes('return <') || code.includes('React.')
-        const ext = isTypeScript ? (hasJSX ? 'tsx' : 'ts') : (hasJSX ? 'jsx' : 'js')
-        
+        const isTypeScript =
+          code.includes(': ') ||
+          code.includes('<') ||
+          code.includes('interface ') ||
+          code.includes('type ')
+        const hasJSX =
+          code.includes('return (') ||
+          code.includes('return <') ||
+          code.includes('React.')
+        const ext = isTypeScript
+          ? hasJSX
+            ? 'tsx'
+            : 'ts'
+          : hasJSX
+            ? 'jsx'
+            : 'js'
+
         files.push({
           name: `app/${componentName.toLowerCase()}.${ext}`,
           content: code,
@@ -101,7 +121,7 @@ export function parseCodeBlocks(content: string): { name: string; content: strin
       }
     }
   }
-  
+
   return files
 }
 
@@ -110,7 +130,7 @@ export function parseCodeBlocks(content: string): { name: string; content: strin
  */
 export function generateStructuredResponse(
   text: string,
-  files: { name: string; content: string }[]
+  files: { name: string; content: string }[],
 ): { text: string; files: { name: string; content: string }[] } {
   return {
     text: text.replace(/```[\s\S]*?```/g, '').trim(),

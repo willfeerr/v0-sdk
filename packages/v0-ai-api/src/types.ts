@@ -39,7 +39,13 @@ export interface ChatMessage {
   createdAt: string
   updatedAt?: string
   type?: string
-  finishReason?: 'stop' | 'length' | 'content-filter' | 'tool-calls' | 'error' | 'other'
+  finishReason?:
+    | 'stop'
+    | 'length'
+    | 'content-filter'
+    | 'tool-calls'
+    | 'error'
+    | 'other'
   attachments?: Attachment[]
 }
 
@@ -126,7 +132,10 @@ export interface ChatStore {
   getChat(chatId: string): Promise<ChatDetail | null>
   saveChat(chat: ChatDetail): Promise<void>
   deleteChat(chatId: string): Promise<void>
-  listChats(options?: { limit?: number; cursor?: string }): Promise<ChatSummary[]>
+  listChats(options?: {
+    limit?: number
+    cursor?: string
+  }): Promise<ChatSummary[]>
   getProject?(projectId: string): Promise<ProjectDetail | null>
   saveProject?(project: ProjectDetail): Promise<void>
 }
@@ -146,7 +155,9 @@ export interface V0AIApiConfig {
   /**
    * Model configuration - can be a single model or a function that returns model config
    */
-  model: ModelConfig | ((request: CreateChatRequest | SendMessageRequest) => ModelConfig)
+  model:
+    | ModelConfig
+    | ((request: CreateChatRequest | SendMessageRequest) => ModelConfig)
 
   /**
    * Storage adapter for chat persistence

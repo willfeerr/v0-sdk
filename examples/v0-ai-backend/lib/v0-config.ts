@@ -19,15 +19,15 @@ const config: V0AIApiConfig = {
     // - openai/gpt-4o-mini
     // - anthropic/claude-3-5-sonnet
     model: model,
-    
+
     // Optional: customize generation settings
     maxTokens: 8192,
     temperature: 0.7,
   },
-  
+
   // Optional: Custom system prompt
   systemPrompt: process.env.V0_SYSTEM_PROMPT || undefined,
-  
+
   // Enable streaming by default
   enableStreaming: true,
 }

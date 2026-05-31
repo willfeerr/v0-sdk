@@ -26,7 +26,9 @@ export function createV0AIApi(config: V0AIApiConfig) {
   const store = config.store || getDefaultStore()
   const systemPrompt = config.systemPrompt || V0_SYSTEM_PROMPT
 
-  function getModelConfig(request: CreateChatRequest | SendMessageRequest): ModelConfig {
+  function getModelConfig(
+    request: CreateChatRequest | SendMessageRequest,
+  ): ModelConfig {
     if (typeof config.model === 'function') {
       return config.model(request)
     }
@@ -49,22 +51,25 @@ export function createV0AIApi(config: V0AIApiConfig) {
       content: request.message,
       createdAt: now,
       type: 'message',
-      attachments: request.attachments?.map(a => ({
+      attachments: request.attachments?.map((a) => ({
         url: a.url,
         size: 0,
       })),
     }
 
     // Build messages for AI
-    const messages: { role: 'user' | 'assistant' | 'system'; content: string }[] = []
-    
+    const messages: {
+      role: 'user' | 'assistant' | 'system'
+      content: string
+    }[] = []
+
     if (request.system || systemPrompt) {
       messages.push({
         role: 'system',
         content: request.system || systemPrompt,
       })
     }
-    
+
     messages.push({
       role: 'user',
       content: request.message,
@@ -95,11 +100,14 @@ export function createV0AIApi(config: V0AIApiConfig) {
     const version: VersionDetail = {
       id: nanoid(),
       status: 'completed',
-      files: files.length > 0 ? files.map(f => ({
-        name: f.name,
-        content: f.content,
-        locked: false,
-      })) : [],
+      files:
+        files.length > 0
+          ? files.map((f) => ({
+              name: f.name,
+              content: f.content,
+              locked: false,
+            }))
+          : [],
       createdAt: now,
       updatedAt: new Date().toISOString(),
     }
@@ -116,7 +124,10 @@ export function createV0AIApi(config: V0AIApiConfig) {
       latestVersion: version,
       projectId: request.projectId,
       text: result.text,
-      demo: version.files.length > 0 ? `data:text/html,${encodeURIComponent(generatePreviewHtml(version.files))}` : undefined,
+      demo:
+        version.files.length > 0
+          ? `data:text/html,${encodeURIComponent(generatePreviewHtml(version.files))}`
+          : undefined,
     }
 
     // Save chat
@@ -147,15 +158,18 @@ export function createV0AIApi(config: V0AIApiConfig) {
     }
 
     // Build messages for AI
-    const messages: { role: 'user' | 'assistant' | 'system'; content: string }[] = []
-    
+    const messages: {
+      role: 'user' | 'assistant' | 'system'
+      content: string
+    }[] = []
+
     if (request.system || systemPrompt) {
       messages.push({
         role: 'system',
         content: request.system || systemPrompt,
       })
     }
-    
+
     messages.push({
       role: 'user',
       content: request.message,
@@ -189,7 +203,7 @@ export function createV0AIApi(config: V0AIApiConfig) {
       async transform(chunk, controller) {
         const text = decoder.decode(chunk)
         fullText += text
-        
+
         // Forward the chunk with SSE formatting
         const sseData = `data: ${JSON.stringify({ type: 'text-delta', text })}\n\n`
         controller.enqueue(encoder.encode(sseData))
@@ -197,7 +211,7 @@ export function createV0AIApi(config: V0AIApiConfig) {
       async flush(controller) {
         // Parse files from the complete response
         const files = parseCodeBlocks(fullText)
-        
+
         // Create assistant message
         const assistantMessage: ChatMessage = {
           id: nanoid(),
@@ -212,7 +226,7 @@ export function createV0AIApi(config: V0AIApiConfig) {
         const version: VersionDetail = {
           id: nanoid(),
           status: 'completed',
-          files: files.map(f => ({
+          files: files.map((f) => ({
             name: f.name,
             content: f.content,
             locked: false,
@@ -231,16 +245,18 @@ export function createV0AIApi(config: V0AIApiConfig) {
         await store.saveChat(chat)
 
         // Send final event
-        const finalData = `data: ${JSON.stringify({ 
-          type: 'done', 
+        const finalData = `data: ${JSON.stringify({
+          type: 'done',
           chatId: chat.id,
-          files: files.map(f => f.name),
+          files: files.map((f) => f.name),
         })}\n\n`
         controller.enqueue(encoder.encode(finalData))
       },
     })
 
-    const stream = result.textStream.pipeThrough(new TextEncoderStream()).pipeThrough(transformStream)
+    const stream = result.textStream
+      .pipeThrough(new TextEncoderStream())
+      .pipeThrough(transformStream)
 
     return { chat, stream }
   }
@@ -267,8 +283,11 @@ export function createV0AIApi(config: V0AIApiConfig) {
     }
 
     // Build messages for AI (include chat history)
-    const messages: { role: 'user' | 'assistant' | 'system'; content: string }[] = []
-    
+    const messages: {
+      role: 'user' | 'assistant' | 'system'
+      content: string
+    }[] = []
+
     if (request.system || systemPrompt) {
       messages.push({
         role: 'system',
@@ -317,11 +336,14 @@ export function createV0AIApi(config: V0AIApiConfig) {
     const version: VersionDetail = {
       id: nanoid(),
       status: 'completed',
-      files: files.length > 0 ? files.map(f => ({
-        name: f.name,
-        content: f.content,
-        locked: false,
-      })) : (chat.latestVersion?.files || []),
+      files:
+        files.length > 0
+          ? files.map((f) => ({
+              name: f.name,
+              content: f.content,
+              locked: false,
+            }))
+          : chat.latestVersion?.files || [],
       createdAt: now,
       updatedAt: new Date().toISOString(),
     }
@@ -365,8 +387,11 @@ export function createV0AIApi(config: V0AIApiConfig) {
     chat.messages.push(userMessage)
 
     // Build messages for AI
-    const messages: { role: 'user' | 'assistant' | 'system'; content: string }[] = []
-    
+    const messages: {
+      role: 'user' | 'assistant' | 'system'
+      content: string
+    }[] = []
+
     if (request.system || systemPrompt) {
       messages.push({
         role: 'system',
@@ -400,13 +425,13 @@ export function createV0AIApi(config: V0AIApiConfig) {
       async transform(chunk, controller) {
         const text = decoder.decode(chunk)
         fullText += text
-        
+
         const sseData = `data: ${JSON.stringify({ type: 'text-delta', text })}\n\n`
         controller.enqueue(encoder.encode(sseData))
       },
       async flush(controller) {
         const files = parseCodeBlocks(fullText)
-        
+
         const assistantMessage: ChatMessage = {
           id: nanoid(),
           role: 'assistant',
@@ -419,11 +444,14 @@ export function createV0AIApi(config: V0AIApiConfig) {
         const version: VersionDetail = {
           id: nanoid(),
           status: 'completed',
-          files: files.length > 0 ? files.map(f => ({
-            name: f.name,
-            content: f.content,
-            locked: false,
-          })) : (chat.latestVersion?.files || []),
+          files:
+            files.length > 0
+              ? files.map((f) => ({
+                  name: f.name,
+                  content: f.content,
+                  locked: false,
+                }))
+              : chat.latestVersion?.files || [],
           createdAt: now,
           updatedAt: new Date().toISOString(),
         }
@@ -435,16 +463,18 @@ export function createV0AIApi(config: V0AIApiConfig) {
 
         await store.saveChat(chat)
 
-        const finalData = `data: ${JSON.stringify({ 
-          type: 'done', 
+        const finalData = `data: ${JSON.stringify({
+          type: 'done',
           chatId: chat.id,
-          files: files.map(f => f.name),
+          files: files.map((f) => f.name),
         })}\n\n`
         controller.enqueue(encoder.encode(finalData))
       },
     })
 
-    const stream = result.textStream.pipeThrough(new TextEncoderStream()).pipeThrough(transformStream)
+    const stream = result.textStream
+      .pipeThrough(new TextEncoderStream())
+      .pipeThrough(transformStream)
 
     return { chat, stream }
   }
@@ -486,14 +516,16 @@ export function createV0AIApi(config: V0AIApiConfig) {
       name: `${original.name || 'Chat'} (Fork)`,
       createdAt: now,
       updatedAt: now,
-      messages: original.messages.map(m => ({
+      messages: original.messages.map((m) => ({
         ...m,
         id: nanoid(),
       })),
-      latestVersion: original.latestVersion ? {
-        ...original.latestVersion,
-        id: nanoid(),
-      } : undefined,
+      latestVersion: original.latestVersion
+        ? {
+            ...original.latestVersion,
+            id: nanoid(),
+          }
+        : undefined,
     }
 
     await store.saveChat(forked)
@@ -517,14 +549,16 @@ export function createV0AIApi(config: V0AIApiConfig) {
  * Generate a simple preview HTML for the files
  */
 function generatePreviewHtml(files: FileDetail[]): string {
-  const mainFile = files.find(f => 
-    f.name.includes('page.tsx') || 
-    f.name.includes('page.jsx') ||
-    f.name.includes('index.tsx') ||
-    f.name.includes('index.jsx') ||
-    f.name.includes('App.tsx') ||
-    f.name.includes('App.jsx')
-  ) || files[0]
+  const mainFile =
+    files.find(
+      (f) =>
+        f.name.includes('page.tsx') ||
+        f.name.includes('page.jsx') ||
+        f.name.includes('index.tsx') ||
+        f.name.includes('index.jsx') ||
+        f.name.includes('App.tsx') ||
+        f.name.includes('App.jsx'),
+    ) || files[0]
 
   if (!mainFile) {
     return '<html><body><p>No preview available</p></body></html>'

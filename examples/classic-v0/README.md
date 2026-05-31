@@ -46,14 +46,17 @@ A faithful recreation of the original v0.dev interface using the v0-sdk. This ex
 3. Set up environment variables:
 
    **Option 1: Use official v0 API**
+
    ```bash
    export V0_API_KEY=your_api_key_here
    ```
 
    **Option 2: Use self-hosted v0-ai-backend (FREE!)**
+
    ```bash
    export V0_API_URL=http://localhost:3001/api
    ```
+
    Start the v0-ai-backend server first (see [v0-ai-backend](../v0-ai-backend/README.md)).
 
 4. Run the development server:

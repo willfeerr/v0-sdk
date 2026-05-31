@@ -1,6 +1,6 @@
 /**
  * v0-ai-api - Self-hosted AI API compatible with v0-sdk
- * 
+ *
  * Use this package to create your own v0-compatible backend using any AI model
  * supported by the AI SDK (Gemini, OpenAI, Anthropic, etc.)
  */

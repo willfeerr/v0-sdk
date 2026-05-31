@@ -26,6 +26,7 @@ pnpm dev
 ```
 
 Then configure your v0 client:
+
 ```env
 V0_API_URL=http://localhost:3001/api
 ```
@@ -80,7 +81,7 @@ const config: V0AIApiConfig = {
     maxTokens: 8192,
     temperature: 0.7,
   },
-  
+
   // Or dynamic model selection
   model: (request) => {
     if (request.message.includes('complex')) {
@@ -88,7 +89,7 @@ const config: V0AIApiConfig = {
     }
     return { model: 'google/gemini-2.0-flash' }
   },
-  
+
   // Custom system prompt
   systemPrompt: 'You are a React expert...',
 }
@@ -98,10 +99,10 @@ const config: V0AIApiConfig = {
 
 The package uses AI SDK's Vercel AI Gateway format:
 
-| Provider | Models |
-|----------|--------|
-| Google | `google/gemini-2.0-flash`, `google/gemini-1.5-pro` |
-| OpenAI | `openai/gpt-4o`, `openai/gpt-4o-mini` |
+| Provider  | Models                                                   |
+| --------- | -------------------------------------------------------- |
+| Google    | `google/gemini-2.0-flash`, `google/gemini-1.5-pro`       |
+| OpenAI    | `openai/gpt-4o`, `openai/gpt-4o-mini`                    |
 | Anthropic | `anthropic/claude-3-5-sonnet`, `anthropic/claude-3-opus` |
 
 ### Custom Storage
@@ -115,16 +116,19 @@ class MyDatabaseStore implements ChatStore {
   async getChat(chatId: string): Promise<ChatDetail | null> {
     // Fetch from your database
   }
-  
+
   async saveChat(chat: ChatDetail): Promise<void> {
     // Save to your database
   }
-  
+
   async deleteChat(chatId: string): Promise<void> {
     // Delete from your database
   }
-  
-  async listChats(options?: { limit?: number; cursor?: string }): Promise<ChatSummary[]> {
+
+  async listChats(options?: {
+    limit?: number
+    cursor?: string
+  }): Promise<ChatSummary[]> {
     // List from your database
   }
 }
@@ -177,13 +181,13 @@ import { createV0AIHandlers } from '@v0-sdk/ai-api/next'
 const handlers = createV0AIHandlers(config)
 
 // Available handlers:
-handlers.handleChat         // POST /api/chat
-handlers.handleGetChat      // GET /api/chats/[chatId]
-handlers.handleDeleteChat   // DELETE /api/chats/[chatId]
-handlers.handleListChats    // GET /api/chats
-handlers.handleForkChat     // POST /api/chat/fork
-handlers.handleGetUser      // GET /api/user
-handlers.handleGetProject   // GET /api/projects/[projectId]
+handlers.handleChat // POST /api/chat
+handlers.handleGetChat // GET /api/chats/[chatId]
+handlers.handleDeleteChat // DELETE /api/chats/[chatId]
+handlers.handleListChats // GET /api/chats
+handlers.handleForkChat // POST /api/chat/fork
+handlers.handleGetUser // GET /api/user
+handlers.handleGetProject // GET /api/projects/[projectId]
 ```
 
 ### Streaming
@@ -202,20 +206,20 @@ return new Response(stream, {
 
 ## Environment Variables
 
-| Variable | Description |
-|----------|-------------|
-| `GOOGLE_GENERATIVE_AI_API_KEY` | For Gemini models |
-| `OPENAI_API_KEY` | For OpenAI models |
-| `ANTHROPIC_API_KEY` | For Anthropic models |
-| `AI_MODEL` | Model to use (default: `google/gemini-2.0-flash`) |
-| `V0_SYSTEM_PROMPT` | Custom system prompt |
+| Variable                       | Description                                       |
+| ------------------------------ | ------------------------------------------------- |
+| `GOOGLE_GENERATIVE_AI_API_KEY` | For Gemini models                                 |
+| `OPENAI_API_KEY`               | For OpenAI models                                 |
+| `ANTHROPIC_API_KEY`            | For Anthropic models                              |
+| `AI_MODEL`                     | Model to use (default: `google/gemini-2.0-flash`) |
+| `V0_SYSTEM_PROMPT`             | Custom system prompt                              |
 
 ## Compatibility
 
 This package is designed to be a drop-in replacement for the v0 API when used with v0-sdk clients:
 
 - **simple-v0**: Full compatibility
-- **classic-v0**: Full compatibility  
+- **classic-v0**: Full compatibility
 - **v0-clone**: Full compatibility
 
 Just set `V0_API_URL` to point to your self-hosted backend.

@@ -3,7 +3,12 @@
  * For production, implement ChatStore interface with a real database
  */
 
-import type { ChatDetail, ChatSummary, ChatStore, ProjectDetail } from '../types'
+import type {
+  ChatDetail,
+  ChatSummary,
+  ChatStore,
+  ProjectDetail,
+} from '../types'
 
 export class InMemoryStore implements ChatStore {
   private chats: Map<string, ChatDetail> = new Map()
@@ -15,13 +20,13 @@ export class InMemoryStore implements ChatStore {
 
   async saveChat(chat: ChatDetail): Promise<void> {
     this.chats.set(chat.id, chat)
-    
+
     // Update project if exists
     if (chat.projectId) {
       const project = this.projects.get(chat.projectId)
       if (project) {
         const chatSummary = this.chatToSummary(chat)
-        const existingIndex = project.chats.findIndex(c => c.id === chat.id)
+        const existingIndex = project.chats.findIndex((c) => c.id === chat.id)
         if (existingIndex >= 0) {
           project.chats[existingIndex] = chatSummary
         } else {
@@ -37,28 +42,35 @@ export class InMemoryStore implements ChatStore {
     if (chat?.projectId) {
       const project = this.projects.get(chat.projectId)
       if (project) {
-        project.chats = project.chats.filter(c => c.id !== chatId)
+        project.chats = project.chats.filter((c) => c.id !== chatId)
         this.projects.set(chat.projectId, project)
       }
     }
     this.chats.delete(chatId)
   }
 
-  async listChats(options?: { limit?: number; cursor?: string }): Promise<ChatSummary[]> {
-    const allChats = Array.from(this.chats.values())
-      .sort((a, b) => new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime())
-    
+  async listChats(options?: {
+    limit?: number
+    cursor?: string
+  }): Promise<ChatSummary[]> {
+    const allChats = Array.from(this.chats.values()).sort(
+      (a, b) =>
+        new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime(),
+    )
+
     const limit = options?.limit || 20
     let startIndex = 0
-    
+
     if (options?.cursor) {
-      const cursorIndex = allChats.findIndex(c => c.id === options.cursor)
+      const cursorIndex = allChats.findIndex((c) => c.id === options.cursor)
       if (cursorIndex >= 0) {
         startIndex = cursorIndex + 1
       }
     }
-    
-    return allChats.slice(startIndex, startIndex + limit).map(this.chatToSummary)
+
+    return allChats
+      .slice(startIndex, startIndex + limit)
+      .map(this.chatToSummary)
   }
 
   async getProject(projectId: string): Promise<ProjectDetail | null> {
@@ -77,11 +89,13 @@ export class InMemoryStore implements ChatStore {
       privacy: chat.privacy,
       createdAt: chat.createdAt,
       updatedAt: chat.updatedAt,
-      latestVersion: chat.latestVersion ? {
-        id: chat.latestVersion.id,
-        status: chat.latestVersion.status,
-        createdAt: chat.latestVersion.createdAt,
-      } : undefined,
+      latestVersion: chat.latestVersion
+        ? {
+            id: chat.latestVersion.id,
+            status: chat.latestVersion.status,
+            createdAt: chat.latestVersion.createdAt,
+          }
+        : undefined,
     }
   }
 

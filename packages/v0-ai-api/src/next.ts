@@ -1,6 +1,6 @@
 /**
  * Next.js integration for v0-ai-api
- * 
+ *
  * Provides ready-to-use API route handlers that are compatible with v0-sdk
  */
 
@@ -19,7 +19,9 @@ export function createV0AIHandlers(config: V0AIApiConfig) {
    * POST /api/chat - Create a new chat or send message
    * Compatible with v0-sdk chats.create() and chats.sendMessage()
    */
-  async function handleChat(request: NextRequest): Promise<NextResponse | Response> {
+  async function handleChat(
+    request: NextRequest,
+  ): Promise<NextResponse | Response> {
     try {
       const body = await request.json()
       const {
@@ -35,7 +37,7 @@ export function createV0AIHandlers(config: V0AIApiConfig) {
       if (!message) {
         return NextResponse.json(
           { error: 'Message is required' },
-          { status: 400 }
+          { status: 400 },
         )
       }
 
@@ -58,7 +60,7 @@ export function createV0AIHandlers(config: V0AIApiConfig) {
             headers: {
               'Content-Type': 'text/event-stream',
               'Cache-Control': 'no-cache',
-              'Connection': 'keep-alive',
+              Connection: 'keep-alive',
             },
           })
         } else {
@@ -90,7 +92,7 @@ export function createV0AIHandlers(config: V0AIApiConfig) {
             headers: {
               'Content-Type': 'text/event-stream',
               'Cache-Control': 'no-cache',
-              'Connection': 'keep-alive',
+              Connection: 'keep-alive',
               'X-Chat-Id': chat.id,
             },
           })
@@ -110,8 +112,13 @@ export function createV0AIHandlers(config: V0AIApiConfig) {
     } catch (error) {
       console.error('Chat API Error:', error)
       return NextResponse.json(
-        { error: error instanceof Error ? error.message : 'Failed to process request' },
-        { status: 500 }
+        {
+          error:
+            error instanceof Error
+              ? error.message
+              : 'Failed to process request',
+        },
+        { status: 500 },
       )
     }
   }
@@ -121,26 +128,20 @@ export function createV0AIHandlers(config: V0AIApiConfig) {
    */
   async function handleGetChat(
     request: NextRequest,
-    { params }: { params: Promise<{ chatId: string }> }
+    { params }: { params: Promise<{ chatId: string }> },
   ): Promise<NextResponse> {
     try {
       const { chatId } = await params
       const chat = await api.getChat(chatId)
 
       if (!chat) {
-        return NextResponse.json(
-          { error: 'Chat not found' },
-          { status: 404 }
-        )
+        return NextResponse.json({ error: 'Chat not found' }, { status: 404 })
       }
 
       return NextResponse.json(formatChatResponse(chat))
     } catch (error) {
       console.error('Get Chat Error:', error)
-      return NextResponse.json(
-        { error: 'Failed to get chat' },
-        { status: 500 }
-      )
+      return NextResponse.json({ error: 'Failed to get chat' }, { status: 500 })
     }
   }
 
@@ -149,7 +150,7 @@ export function createV0AIHandlers(config: V0AIApiConfig) {
    */
   async function handleDeleteChat(
     request: NextRequest,
-    { params }: { params: Promise<{ chatId: string }> }
+    { params }: { params: Promise<{ chatId: string }> },
   ): Promise<NextResponse> {
     try {
       const { chatId } = await params
@@ -164,7 +165,7 @@ export function createV0AIHandlers(config: V0AIApiConfig) {
       console.error('Delete Chat Error:', error)
       return NextResponse.json(
         { error: 'Failed to delete chat' },
-        { status: 500 }
+        { status: 500 },
       )
     }
   }
@@ -188,7 +189,7 @@ export function createV0AIHandlers(config: V0AIApiConfig) {
       console.error('List Chats Error:', error)
       return NextResponse.json(
         { error: 'Failed to list chats' },
-        { status: 500 }
+        { status: 500 },
       )
     }
   }
@@ -203,7 +204,7 @@ export function createV0AIHandlers(config: V0AIApiConfig) {
       if (!chatId) {
         return NextResponse.json(
           { error: 'chatId is required' },
-          { status: 400 }
+          { status: 400 },
         )
       }
 
@@ -213,7 +214,7 @@ export function createV0AIHandlers(config: V0AIApiConfig) {
       console.error('Fork Chat Error:', error)
       return NextResponse.json(
         { error: 'Failed to fork chat' },
-        { status: 500 }
+        { status: 500 },
       )
     }
   }
@@ -237,7 +238,7 @@ export function createV0AIHandlers(config: V0AIApiConfig) {
    */
   async function handleGetProject(
     request: NextRequest,
-    { params }: { params: Promise<{ projectId: string }> }
+    { params }: { params: Promise<{ projectId: string }> },
   ): Promise<NextResponse> {
     try {
       const { projectId } = await params
@@ -258,7 +259,7 @@ export function createV0AIHandlers(config: V0AIApiConfig) {
     } catch (error) {
       return NextResponse.json(
         { error: 'Failed to get project' },
-        { status: 500 }
+        { status: 500 },
       )
     }
   }
@@ -295,7 +296,7 @@ function formatChatResponse(chat: ChatDetail) {
     url: `/chat/${chat.id}`,
     demo: chat.demo,
     text: chat.text,
-    messages: chat.messages.map(msg => ({
+    messages: chat.messages.map((msg) => ({
       id: msg.id,
       object: 'message',
       content: msg.content,
@@ -308,19 +309,21 @@ function formatChatResponse(chat: ChatDetail) {
       authorId: msg.role === 'user' ? 'local-user' : null,
       attachments: msg.attachments,
     })),
-    latestVersion: chat.latestVersion ? {
-      id: chat.latestVersion.id,
-      object: 'version',
-      status: chat.latestVersion.status,
-      createdAt: chat.latestVersion.createdAt,
-      updatedAt: chat.latestVersion.updatedAt,
-      files: chat.latestVersion.files.map(f => ({
-        object: 'file',
-        name: f.name,
-        content: f.content,
-        locked: f.locked || false,
-      })),
-    } : undefined,
+    latestVersion: chat.latestVersion
+      ? {
+          id: chat.latestVersion.id,
+          object: 'version',
+          status: chat.latestVersion.status,
+          createdAt: chat.latestVersion.createdAt,
+          updatedAt: chat.latestVersion.updatedAt,
+          files: chat.latestVersion.files.map((f) => ({
+            object: 'file',
+            name: f.name,
+            content: f.content,
+            locked: f.locked || false,
+          })),
+        }
+      : undefined,
     permissions: {
       write: true,
     },
