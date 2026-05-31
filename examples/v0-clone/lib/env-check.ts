@@ -12,7 +12,8 @@ export function checkRequiredEnvVars(): MissingEnvVar[] {
   const requiredVars: MissingEnvVar[] = [
     {
       name: 'V0_API_KEY',
-      description: 'Your v0 API key for generating apps (not needed if using V0_API_URL)',
+      description:
+        'Your v0 API key for generating apps (not needed if using V0_API_URL)',
       example: 'v0_sk_...',
       required: !usingSelfHostedBackend, // Only required if NOT using self-hosted
     },

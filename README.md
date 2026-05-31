@@ -9,6 +9,7 @@ A monorepo containing SDKs for interacting with the v0 Platform API to create an
 - [`v0-sdk`](./packages/v0-sdk) - TypeScript SDK for the v0 Platform API
 - [`@v0-sdk/react`](./packages/react) - React components for rendering v0 Platform API content
 - [`@v0-sdk/ai-tools`](./packages/ai-tools) - AI SDK tools for the v0 Platform API
+- [`@v0-sdk/ai-api`](./packages/v0-ai-api) - **NEW!** Self-hosted v0-compatible API using Vercel AI SDK (supports any AI provider)
 - [`create-v0-sdk-app`](./packages/create-v0-sdk-app) - Create v0 SDK-powered apps with one command
 
 ## Examples
@@ -18,8 +19,38 @@ A monorepo containing SDKs for interacting with the v0 Platform API to create an
 - [`classic-v0`](./examples/classic-v0) - Classic v0 interface clone with clean, minimalist design
 - [`v0-sdk-react-example`](./examples/v0-sdk-react-example) - Next.js example demonstrating @v0-sdk/react usage with multiple UI themes
 - [`ai-tools-example`](./examples/ai-tools-example) - Demonstrates @v0-sdk/ai-tools integration with AI SDK for advanced agent patterns
+- [`v0-ai-backend`](./examples/v0-ai-backend) - **NEW!** Self-hosted v0 API backend with support for Gemini, OpenAI, and Anthropic
 
 ## Quick Start
+
+### 🚀 New: Run v0 Locally for Free!
+
+**No paid API key needed!** Use Gemini's free tier to generate unlimited code:
+
+```bash
+# 1. Get free Gemini API key (takes 2 minutes):
+# Visit: https://aistudio.google.com/apikey
+
+# 2. Start the backend (runs on port 3001):
+cd examples/v0-ai-backend
+export GOOGLE_GENERATIVE_AI_API_KEY="your-key"
+pnpm install && pnpm dev
+
+# 3. In another terminal, start v0-clone (runs on port 3000):
+cd examples/v0-clone
+export AUTH_SECRET=$(openssl rand -base64 32)
+pnpm dev
+
+# Done! Open http://localhost:3000
+```
+
+See [START_V0_STACK.md](./START_V0_STACK.md) for detailed setup instructions.
+
+**Features:**
+- ✅ Use Gemini, OpenAI, or Claude (choose your provider)
+- ✅ Full v0 clone with chat history and database
+- ✅ Completely free (with your own API key)
+- ✅ Runs 100% locally
 
 ### Option 1: Create a New App (Recommended)
 
@@ -46,9 +77,11 @@ yarn add v0-sdk
 
 ### Usage
 
-Get your API key from [v0.dev/chat/settings/keys](https://v0.dev/chat/settings/keys).
+**For official v0 API:**
+Get your API key from [v0.dev/chat/settings/keys](https://v0.dev/chat/settings/keys) and set `V0_API_KEY` environment variable.
 
-Set `V0_API_KEY` environment variable.
+**For self-hosted backend:**
+Set `V0_API_URL=http://localhost:3001/api` (no API key needed).
 
 ```typescript
 import { v0 } from 'v0-sdk'
